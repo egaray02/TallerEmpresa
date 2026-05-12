@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Drapps Software</title>
+
+    <!-- LIBRERIAS DE ICONOS -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@latest/font/bootstrap-icons.min.css">
+
+    <!-- BOOTSTRAP CSS -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="view/Style.css">
+
+</head>
+
+<body class="index-page">
+
+    <!-- BARRA SUPERIOR -->
+    <div class="barra-superior">
+
+        <div class="topbar-section">
+
+            <i class="ti ti-users"></i>
+
+            <span>
+                Bienvenidos Plataforma Empleados
+            </span>
+
+        </div>
+
+        <div class="topbar-section">
+
+            <i class="ti ti-device-mobile"></i>
+
+            <span>
+                Drapps.co
+            </span>
+
+        </div>
+
+        <!-- REDES SOCIALES -->
+        <div class="social-links d-none d-md-flex align-items-center">
+
+            <a href="#" class="twitter">
+                <i class="bi bi-twitter-x"></i>
+            </a>
+
+            <a href="#" class="facebook">
+                <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="#" class="instagram">
+                <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="#" class="linkedin">
+                <i class="bi bi-linkedin"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container mt-5">
+
+        <h1 class="mb-4">
+            Sistema para administrar empleados en la empresa Drapps
+        </h1>
+
+        <!-- BOTONES -->
+
+        <div class="mb-4">
+
+            <button type="button"
+                class="btn btn-primary"
+                onclick="crearEmpleado();">
+                Agregar Empleado
+            </button>
+
+            <button type="button"
+                class="btn btn-success"
+                data-bs-toggle="modal"
+                data-bs-target="#modalBuscarEmpleado">
+                Buscar Empleado
+            </button>
+        </div>
+
+        <!-- FORMULARIO EMPLEADOS -->
+
+        <div id="divAgregarEmpleado"
+            class="border rounded p-4 mb-4 bg-light"
+            style="display:none;">
+
+            <h4 class="mb-4">
+                Formulario Empleados
+            </h4>
+
+            <form id="formEmpleado">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        CC:
+                    </label>
+
+                    <input type="number"
+                        class="form-control"
+                        id="cc"
+                        placeholder="CC Empleado"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombres y Apellidos:
+                    </label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="nombresyApellidos"
+                        placeholder="Nombres y Apellidos"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Dirección:
+                    </label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="direccion"
+                        placeholder="Dirección"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email:
+                    </label>
+
+                    <input type="email"
+                        class="form-control"
+                        id="email"
+                        placeholder="Email"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Teléfono:
+                    </label>
+
+                    <input type="number"
+                        class="form-control"
+                        id="telefono"
+                        placeholder="Teléfono"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Sueldo Base:
+                    </label>
+
+                    <input type="number"
+                        class="form-control"
+                        id="sueldoBase"
+                        placeholder="Sueldo Base"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tipo Empleado:
+                    </label>
+
+                    <select class="form-select" id="tipoEmpleado">
+
+                        <option value="Fijo">
+                            Fijo
+                        </option>
+
+                        <option value="Contrato">
+                            Contrato
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tipo Bonificación:
+                    </label>
+
+                    <select class="form-select" id="tipoBonificacion">
+
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                    class="btn btn-primary">
+                    Agregar Empleado
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <hr>
+
+        <!-- TABLA EMPLEADOS -->
+
+        <h2 class="mb-4">
+            Lista de Empleados
+        </h2>
+
+        <table class="table table-hover"
+            id="tablaEmpleados">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>No.</th>
+                    <th>CC</th>
+                    <th>Nombres y Apellidos</th>
+                    <th>Dirección</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Sueldo Base</th>
+                    <th>Sueldo Total</th>
+                    <th>Tipo Empleado</th>
+                    <th>Bonificación</th>
+                    <th>Modificar</th>
+                    <th>Eliminar</th>
+
+                </tr>
+
+            </thead>
+            <tbody>
+            </tbody>
+
+        </table>
+
+        <!-- TOTAL NOMINA -->
+
+        <div class="mt-4">
+
+            <h4 id="totalNomina">
+                Total Nómina Mensual: $ 0
+            </h4>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL BUSCAR EMPLEADO -->
+
+    <div class="modal fade"
+        id="modalBuscarEmpleado"
+        tabindex="-1"
+        aria-hidden="true">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Buscar Empleado
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <label class="form-label">
+                        Buscar por CC, nombre o email:
+                    </label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="buscarEmpleado"
+                        placeholder="Ingrese dato">
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-success"
+                        onclick="BuscarEmpleado();">
+
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL EMPLEADO ENCONTRADO -->
+    <div class="modal fade"
+        id="modalEmpleadoEncontrado"
+        tabindex="-1"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Empleado Encontrado
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">CC:</label>
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarCC"
+                            readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Nombres y Apellidos:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarNombre"
+                            readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Dirección:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarDireccion"
+                            readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Email:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarEmail"
+                            readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Teléfono:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarTelefono"
+                            readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Sueldo Base:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="mostrarSueldo"
+                            readonly>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                        Aceptar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="model/Empleado.js"></script>
+
+    <script src="controller/Main.js"></script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

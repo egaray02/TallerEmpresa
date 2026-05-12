@@ -1,0 +1,171 @@
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+
+
+.barra-superior {
+
+  background-color: #1565C0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 24px;
+
+  height: 36px;
+
+  font-size: 20px;
+
+  color: #ffffff;
+
+  font-family: sans-serif;
+
+}
+
+
+
+.topbar-section {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+}
+
+
+
+.social-links {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+}
+
+
+
+.social-links a {
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  text-decoration: none;
+
+  transition: 0.3s;
+
+}
+
+
+
+.social-links a:hover {
+
+  transform: scale(1.1);
+
+  opacity: 0.8;
+
+}
+
+
+
+.modal-content {
+
+  border-radius: 12px;
+
+}
+
+
+
+.modal-header {
+
+  background-color: #1565C0;
+
+  color: white;
+
+}
+
+
+
+.modal-title {
+
+  font-weight: bold;
+
+}
+
+
+
+.btn-close {
+
+  filter: brightness(0) invert(1);
+
+}
+
+
+
+#modalEliminarEmpleado .modal-content,
+#modalActualizarEmpleado .modal-content {
+
+  border-radius: 12px;
+
+}
+
+
+
+#modalEliminarEmpleado .modal-header,
+#modalActualizarEmpleado .modal-header {
+
+  background-color: #1565C0;
+
+  color: white;
+
+}
+
+
+
+#modalEliminarEmpleado .modal-title,
+#modalActualizarEmpleado .modal-title {
+
+  font-weight: bold;
+
+}
+
+
+
+#modalEliminarEmpleado .btn-close,
+#modalActualizarEmpleado .btn-close {
+
+  filter: brightness(0) invert(1);
+
+}
+
+
+
+#totalNomina {
+
+  background-color: #1565C0;
+
+  color: white;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  width: fit-content;
+
+  font-weight: bold;
+
+}
